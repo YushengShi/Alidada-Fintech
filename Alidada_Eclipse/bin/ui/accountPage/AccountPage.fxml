@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Polygon?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="500.0" maxWidth="900.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.accountPage.AccountPageController">
+
+    <children>
+
+
+        <HBox prefHeight="70.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+            <children>
+                <ImageView fitHeight="70.0" fitWidth="151.0" preserveRatio="true">
+                    <image>
+                        <Image url="@../icons&amp;pictures/logo.png" />
+                    </image>
+                </ImageView>
+                <Region maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="70.0" prefWidth="762.0" HBox.hgrow="ALWAYS" />
+            </children>
+        </HBox>
+
+
+
+        <Label text="© 2025 Alidada. All rights reserved." textFill="#9d9797" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="350.0" />
+
+
+
+        <HBox fx:id="navibar" layoutY="370.0" prefHeight="76.0" prefWidth="900.0" style="-fx-background-color: #e7f3ff;                      -fx-background-radius: 20;                      -fx-border-radius: 20;                      -fx-effect: innershadow(gaussian, rgba(0,0,0,0.25), 4, 0.1, 0, 2);" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+
+            <children>
+
+                <!-- Home -->
+                <Button fx:id="homeBtn" onAction="#goHome" prefHeight="42.0" prefWidth="79.0" style="-fx-background-radius: 200; -fx-background-color: white;">
+                    <graphic>
+                        <ImageView fitHeight="34.0" fitWidth="33.0">
+                            <image>
+                                <Image url="@../icons&amp;pictures/iconhome.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                    <HBox.margin><Insets left="10.0" top="20.0" /></HBox.margin>
+                </Button>
+
+                <Region minHeight="-Infinity" minWidth="-Infinity" prefWidth="120" />
+
+                <!-- Account -->
+                <Button fx:id="accountBtn" onAction="#goAccount" prefHeight="42.0" prefWidth="79.0" style="-fx-background-radius: 200; -fx-background-color: white;">
+                    <graphic>
+                        <ImageView fitHeight="34.0" fitWidth="28.0">
+                            <image>
+                                <Image url="@../icons&amp;pictures/account.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                    <HBox.margin><Insets top="20.0" /></HBox.margin>
+                </Button>
+
+                <Region prefWidth="120" />
+
+                <!-- Send Request -->
+                <ImageView fx:id="sendrequest" fitHeight="69.0" fitWidth="73.0" onMouseClicked="#goSendrequest" preserveRatio="true">
+                    <clip><Circle centerX="36" centerY="36" radius="36" /></clip>
+                    <image>
+                        <Image url="@../icons&amp;pictures/sendrequest.png" />
+                    </image>
+               <HBox.margin>
+                  <Insets left="3.0" top="3.0" />
+               </HBox.margin>
+                </ImageView>
+
+                <Region prefHeight="76.0" prefWidth="124.0" />
+
+                <!-- Transaction -->
+                <Button fx:id="transactionBtn" onAction="#goTransaction" prefHeight="42.0" prefWidth="79.0" style="-fx-background-radius: 200; -fx-background-color: white;">
+                    <graphic>
+                        <ImageView fitHeight="34.0" fitWidth="41.0">
+                            <image>
+                                <Image url="@../icons&amp;pictures/transaction.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                    <HBox.margin><Insets right="4.0" top="20.0" /></HBox.margin>
+                </Button>
+
+                <Region prefHeight="76.0" prefWidth="114.0" />
+
+                <!-- Logout -->
+                <Button fx:id="fileBtn" onAction="#handleLogout" prefHeight="44.0" prefWidth="79.0" style="-fx-background-radius: 200; -fx-background-color: white;">
+                    <graphic>
+                        <ImageView fitHeight="36.0" fitWidth="48.0">
+                            <image>
+                                <Image url="@../icons&amp;pictures/iconexit.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                    <HBox.margin><Insets right="10.0" top="20.0" /></HBox.margin>
+                </Button>
+
+            </children>
+        </HBox>
+
+
+
+        <Rectangle height="11.0" layoutY="70.0" style="-fx-fill: linear-gradient(from 0% 50% to 100% 50%, #0033A0 0%, #D00000 100%);" width="900.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="11.0" />
+
+        <VBox fx:id="securitycheckbox" layoutX="20.0" layoutY="100.0" prefHeight="263.0" prefWidth="200.0" spacing="15" style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 10, 0.1, 0, 4); -fx-background-color: white; -fx-background-radius: 20; -fx-border-radius: 20;">
+
+            <children>
+                <Label alignment="CENTER" prefHeight="35.0" prefWidth="201.0" style="-fx-font-size:18; -fx-font-weight:bold;" text="Security Check" />
+
+                <Label text="User ID:" />
+                <TextField fx:id="checkUserIdField" />
+
+                <Label text="Password:" />
+                <PasswordField fx:id="checkPasswordField" />
+
+                <Button fx:id="securityCheckBtn" onAction="#verifySecurity" prefHeight="29.0" prefWidth="200.0" style="-fx-background-color:#003A78; -fx-text-fill:white;" text="Verify">
+               <VBox.margin>
+                  <Insets left="60.0" right="60.0" />
+               </VBox.margin></Button>
+            </children>
+        </VBox>
+
+        <VBox fx:id="infoeditbox" layoutX="240.0" layoutY="100.0" prefWidth="630" spacing="12" style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 10, 0.1, 0, 4); -fx-background-color: white; -fx-background-radius: 20; -fx-border-radius: 20;">
+
+            <children>
+
+                <Label style="-fx-font-size:22; -fx-font-weight:bold;" text="Account Information" />
+
+                <!-- User ID -->
+                <HBox spacing="10">
+                    <Label style="-fx-font-size:16;" text="User ID:" />
+                    <Label fx:id="displayUserId" style="-fx-font-size:16;" />
+                </HBox>
+
+                <!-- Email -->
+                <HBox alignment="CENTER_LEFT" spacing="10">
+
+                    <Label style="-fx-font-size:16;" text="Email:" />
+
+                    <Label fx:id="emailDisplay" style="-fx-font-size:16;" />
+
+                    <ImageView fx:id="emailEditIcon" fitHeight="30.0" fitWidth="55.0" onMouseClicked="#startEditEmail">
+                        <image>
+                            <Image url="@../icons&amp;pictures/edit.png" />
+                        </image>
+                    </ImageView>
+
+                    <TextField fx:id="emailEditField" prefWidth="200" />
+
+                    <Button fx:id="emailConfirmBtn" onAction="#confirmEditEmail" style="-fx-background-color:#003A78; -fx-text-fill:white;" text="OK" />
+                </HBox>
+
+                <!-- Password -->
+                <HBox alignment="CENTER_LEFT" spacing="10">
+
+                    <Label style="-fx-font-size:16;" text="Password:" />
+
+                    <Label fx:id="passwordDisplay" style="-fx-font-size:16;" />
+
+                    <ImageView fx:id="passwordEditIcon" fitHeight="30.0" fitWidth="55.0" onMouseClicked="#startEditPassword">
+                        <image>
+                            <Image url="@../icons&amp;pictures/edit.png" />
+                        </image>
+                    </ImageView>
+
+                    <TextField fx:id="passwordEditField" prefWidth="200" />
+
+                    <Button fx:id="passwordConfirmBtn" onAction="#confirmEditPassword" style="-fx-background-color:#003A78; -fx-text-fill:white;" text="OK" />
+                </HBox>
+            </children>
+        </VBox>
+
+
+        <HBox fx:id="depositbox" layoutX="240.0" layoutY="260.0" prefHeight="103.0" prefWidth="630.0" spacing="20" style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 10, 0.1, 0, 4); -fx-background-color: white; -fx-background-radius: 20; -fx-border-radius: 20;">
+
+            <children>
+
+                <VBox spacing="5">
+                    <Label alignment="CENTER" prefHeight="36.0" prefWidth="50.0" text="Amount:" />
+                    <TextField fx:id="depositAmountField" prefHeight="23.0" prefWidth="28.0" />
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label prefHeight="36.0" prefWidth="93.0" text="Source Account:" />
+                    <TextField fx:id="depositFromField" prefHeight="23.0" prefWidth="81.0" />
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label prefHeight="36.0" prefWidth="83.0" text="Security Code:" />
+                    <TextField fx:id="depositCodeField" prefHeight="23.0" prefWidth="53.0" />
+                </VBox>
+
+                <VBox prefHeight="76.0" prefWidth="91.0" spacing="5">
+                    <Label alignment="BOTTOM_LEFT" prefHeight="59.0" prefWidth="71.0" text="Balance:">
+                  <font>
+                     <Font size="15.0" />
+                  </font></Label>
+                    <Label fx:id="balanceLabel" />
+                </VBox>
+
+                <Button fx:id="depositBtn" onAction="#handleDeposit" prefHeight="11.0" prefWidth="88.0" style="-fx-background-color:#003A78; -fx-text-fill:white;" text="Deposit">
+               <HBox.margin>
+                  <Insets top="38.0" />
+               </HBox.margin></Button>
+            </children>
+        </HBox>
+
+               
+        <AnchorPane fx:id="blurMask" layoutX="240.0" layoutY="81.0" prefHeight="285.0" prefWidth="658.0" style="-fx-background-color: rgba(255,255,255,1); -fx-effect: gaussian-blur(20);" AnchorPane.bottomAnchor="134.0" AnchorPane.leftAnchor="240.0" AnchorPane.rightAnchor="2.0" AnchorPane.topAnchor="81.0" />
+      <HBox layoutX="2.0" layoutY="452.0" prefHeight="18.0" prefWidth="900.0" style="-fx-background-color: #0C2E66;">
+         <children>
+            <Polygon fill="#ff1a00" points="-205.99856567382812, -59.99993896484375,                                 694.001953125, -59.999969482421875,                                 -205.999755859375, -42.6666259765625" stroke="RED" strokeType="INSIDE" />
+         </children>
+      </HBox>
+
+    </children>
+
+</AnchorPane>

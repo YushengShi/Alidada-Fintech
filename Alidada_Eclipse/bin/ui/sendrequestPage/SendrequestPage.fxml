@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Polygon?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+
+
+
+
+<AnchorPane prefHeight="500.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.sendrequestPage.SendrequestPageController">
+
+    <children>
+
+        <!-- tittle same as AccountPage -->
+        <HBox fx:id="topbar" prefHeight="70.0" prefWidth="900.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <ImageView fitHeight="70.0" fitWidth="151.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../icons&amp;pictures/logo.png" />
+                    </image>
+                </ImageView>
+
+                <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+
+                
+            </children>
+        </HBox>
+
+        <!-- bottom -->
+        <HBox prefHeight="18.0" prefWidth="900.0" style="-fx-background-color: #0C2E66;" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+            <children>
+                <Polygon fill="#ff1a00" points="-205.99856567382812, -59.99993896484375,                                  694.001953125, -59.999969482421875,                                  -205.999755859375, -42.6666259765625" stroke="RED" strokeType="INSIDE" />
+            </children>
+        </HBox>
+
+        <!-- copyright -->
+        <Label alignment="CENTER" prefHeight="18.0" prefWidth="226.0" text="© 2025 Alidada. All rights reserved." textAlignment="CENTER" textFill="#9d9797" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="337.0" />
+        
+		<!-- Send Request UI -->
+		<HBox layoutX="80" layoutY="110" spacing="80">
+		
+		   <!-- left search area -->
+			<VBox layoutX="80" layoutY="110" spacing="20" prefWidth="420">
+			
+			    <!-- Title -->
+			    <Label text="Enter the User ID or Email to get started:"
+			           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #003A78;" />
+			
+			    <!-- Balance -->
+			    <Label fx:id="balanceLabel"
+			           text="Balance: $0"
+			           style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+			
+			    <!-- Search box -->
+			    <HBox spacing="10">
+			        <TextField fx:id="searchField"
+			                   promptText="Enter User ID or Email"
+			                   prefWidth="260"/>
+			        <Button fx:id="searchBtn"
+			                text="Search"
+			                onAction="#handleSearch"
+			                style="-fx-background-color: #003A78; -fx-text-fill: white;"/>
+			    </HBox>
+			
+			    <!-- Search Result -->
+			    <VBox spacing="5">
+			        <Label fx:id="resultName" style="-fx-font-size: 15px;"/>
+			        <Label fx:id="resultEmail" style="-fx-font-size: 15px;"/>
+			        <Label fx:id="notFoundLabel" text="" style="-fx-text-fill: red;" />
+			    </VBox>
+			
+			</VBox>
+
+		
+		
+		    <!-- right panel amount and pass -->
+		    <VBox fx:id="rightPane"
+		          spacing="15"
+		          visible="false"
+		          managed="false"
+		          prefWidth="260"
+		          translateY="40">
+		
+		        <TextField fx:id="amountField"
+		                   promptText="Amount"
+		                   prefWidth="200" />
+		
+		        <PasswordField fx:id="passwordField"
+		                       promptText="Password"
+		                       prefWidth="200" />
+		
+		        <Button fx:id="confirmBtn"
+		                text="Confirm"
+		                prefWidth="140"
+		                onAction="#handleConfirm"
+		                style="-fx-background-color: #003A78; -fx-text-fill: white;" />
+		    </VBox>
+		
+		</HBox>
+		<!-- END Send Request UI -->
+
+
+
+
+
+
+
+        
+        <!-- navibar -->
+        <HBox fx:id="navibar" layoutY="370.0" prefHeight="76.0" prefWidth="901.0" style="-fx-background-color: #e7f3ff;                      -fx-effect: innershadow(gaussian, rgba(0,0,0,0.25), 4, 0.1, 0, 2);                      -fx-background-radius: 20; -fx-border-radius: 20;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+            <children>
+                <Button fx:id="homeBtn" mnemonicParsing="false" onAction="#goHome" prefHeight="17.0" prefWidth="79.0" style="-fx-background-radius: 200; -fx-background-color: white;" textFill="WHITE">
+                    <HBox.margin>
+                        <Insets left="10.0" top="20.0" />
+                    </HBox.margin>
+                    <graphic>
+                        <ImageView fitHeight="34.0" fitWidth="41.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../icons&amp;pictures/iconhome.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+
+                <Region prefHeight="73.0" prefWidth="122.0" />
+
+                <Button fx:id="accountBtn" mnemonicParsing="false" onAction="#goAccount" prefHeight="17.0" prefWidth="79.0" style="-fx-background-radius: 200; -fx-background-color: white;" textFill="WHITE">
+                    <graphic>
+                        <ImageView fitHeight="34.0" fitWidth="41.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../icons&amp;pictures/account.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                    <HBox.margin>
+                        <Insets top="20.0" />
+                    </HBox.margin>
+                </Button>
+
+                <Region prefHeight="73.0" prefWidth="122.0" />
+
+                <!-- ImageView -->
+                <ImageView fx:id="sendrequest" fitHeight="72.0" fitWidth="72.0" onMouseClicked="#goSendrequest" pickOnBounds="true" preserveRatio="true">
+                    <clip>
+                        <Circle centerX="36" centerY="36" radius="36" />
+                    </clip>
+                    <image>
+                        <Image url="@../icons&amp;pictures/sendrequest.png" />
+                    </image>
+                    <HBox.margin>
+                        <Insets top="3.0" />
+                    </HBox.margin>
+                </ImageView>
+
+                <Region prefHeight="73.0" prefWidth="122.0" />
+
+                <Button fx:id="transactionBtn" mnemonicParsing="false" onAction="#goTransaction" prefHeight="17.0" prefWidth="79.0" style="-fx-background-radius: 200; -fx-background-color: white;" textFill="WHITE">
+                    <graphic>
+                        <ImageView fitHeight="34.0" fitWidth="41.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../icons&amp;pictures/transaction.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                    <HBox.margin>
+                        <Insets top="20.0" />
+                    </HBox.margin>
+                </Button>
+
+                <Region prefHeight="73.0" prefWidth="122.0" />
+
+                <Button fx:id="fileBtn" mnemonicParsing="false" prefHeight="17.0" prefWidth="79.0" style="-fx-background-radius: 200; -fx-background-color: white;" textFill="WHITE">
+                    <graphic>
+                        <ImageView fitHeight="36.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../icons&amp;pictures/iconexit.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                    <HBox.margin>
+                        <Insets right="10.0" top="20.0" />
+                    </HBox.margin>
+                </Button>
+            </children>
+        </HBox>
+
+        <!-- top -->
+        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="11.0" layoutX="57.0" layoutY="70.0" stroke="BLACK" strokeType="INSIDE" style="-fx-fill: linear-gradient(from 0% 50% to 100% 50%, #0033A0 0%, #D00000 100%);" width="900.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
+    </children>
+
+</AnchorPane>

@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Polygon?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="500.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.login_system.LoginController">
+   <children>
+
+
+      <HBox fx:id="topbar" prefHeight="53.0" prefWidth="901.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <ImageView fitHeight="72.0" fitWidth="137.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../icons&amp;pictures/logo.png" />
+               </image>
+            </ImageView>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" height="11.0" strokeWidth="0.0" style="-fx-fill: linear-gradient(from 0% 50% to 100% 50%, #0033A0 0%, #D00000 100%);" width="762.0">
+               <HBox.margin>
+                  <Insets top="55.0" />
+               </HBox.margin>
+            </Rectangle>
+            <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+         </children>
+      </HBox>
+
+      <!--BorderPane -->
+      <BorderPane fx:id="midbar" prefHeight="380.0" prefWidth="900.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="70.0">
+
+         <!-- left StackPane -->
+         <left>
+            <StackPane prefHeight="360.0" prefWidth="280.0">
+
+               <!-- Login 卡片 -->
+               <VBox fx:id="loginbar" alignment="TOP_CENTER" prefHeight="360.0" prefWidth="280.0" spacing="12.0" style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 10, 0.1, 0, 4);">
+
+                  <children>
+
+                     <HBox fx:id="userIDbox" prefHeight="32.0" prefWidth="280.0">
+                        <children>
+                           <Label prefHeight="32.0" prefWidth="99.0" text="  User ID :" textFill="#000000">
+                              <font><Font size="16.0" /></font>
+                           </Label>
+                        </children>
+                     </HBox>
+
+                     <TextField fx:id="iDfield" prefHeight="32.0" prefWidth="199.0">
+                        <VBox.margin>
+                           <Insets left="20.0" right="20.0" />
+                        </VBox.margin>
+                     </TextField>
+
+                     <!-- Password Label -->
+                     <HBox prefHeight="32.0" prefWidth="280.0">
+                        <children>
+                           <Label prefHeight="28.0" prefWidth="102.0" text="  Password :" textFill="#000000">
+                              <font><Font size="16.0" /></font>
+                           </Label>
+                        </children>
+                     </HBox>
+
+                     <!-- Password Input + Eye -->
+                     <HBox alignment="CENTER_LEFT" prefHeight="32.0" prefWidth="240.0" spacing="5">
+                        <VBox.margin>
+                           <Insets left="20.0" right="20.0" />
+                        </VBox.margin>
+
+                        <children>
+
+                       
+                           <PasswordField fx:id="passwordField" prefWidth="170.0" />
+
+                      
+                           <TextField fx:id="passwordVisibleField" managed="false" prefWidth="170.0" visible="false" />
+
+                         
+                           <ImageView fx:id="passwordEye" fitHeight="20.0" fitWidth="20.0" onMouseClicked="#togglePasswordVisibility" pickOnBounds="true" preserveRatio="true">
+                              <image>
+                                 <Image url="@../icons&amp;pictures/eye_close.png" />
+                              </image>
+                           </ImageView>
+
+                        </children>
+                     </HBox>
+
+                     <Button fx:id="loginbtn" onAction="#handleLogin" prefHeight="53.0" prefWidth="217.0" style="-fx-background-radius: 200; -fx-background-color: #0033A0; -fx-text-fill: white;" text="Log in">
+                        <font><Font size="16.0" /></font>
+                     </Button>
+
+                     <HBox prefHeight="27.0" prefWidth="280.0">
+                        <children>
+                           <Region prefHeight="24.0" prefWidth="179.0" />
+                           <CheckBox fx:id="saveIDcheck" text="Save user ID" />
+                        </children>
+                     </HBox>
+
+                     <Hyperlink onAction="#showForgotView" text="Forget Password?" underline="true" />
+                     <Hyperlink fx:id="securityhelp" text="Security &amp; Help" underline="true" />
+
+                     <Button mnemonicParsing="false" onAction="#showRegisterView" prefHeight="57.0" prefWidth="284.0" style="-fx-background-color: transparent;" text="Open an account      ">
+                        <graphic>
+                           <ImageView fitHeight="35.0" fitWidth="41.0" pickOnBounds="true" preserveRatio="true">
+                              <image><Image url="@../icons&amp;pictures/openaccount.png" /></image>
+                           </ImageView>
+                        </graphic>
+                        <font><Font size="16.0" /></font>
+                     </Button>
+
+                  </children>
+               </VBox>
+
+               <!-- Register box -->
+               <VBox fx:id="registerBox" alignment="TOP_CENTER" managed="false" prefHeight="360.0" prefWidth="280.0" spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 10, 0.1, 0, 4);" visible="false">
+
+                  <children>
+
+                     <Label prefHeight="15.0" text="Create Your Account">
+                        <font><Font size="18.0" /></font>
+                        <VBox.margin><Insets top="15.0" /></VBox.margin>
+                     </Label>
+
+                     <Label text="User ID :" />
+                     <TextField fx:id="regUserIdField">
+                        <VBox.margin><Insets left="20.0" right="20.0" /></VBox.margin>
+                     </TextField>
+
+                     <Label text="Name :" />
+                     <TextField fx:id="regNameField">
+                        <VBox.margin><Insets left="20.0" right="20.0" /></VBox.margin>
+                     </TextField>
+
+                     <Label text="Email :" />
+                     <TextField fx:id="regEmailField">
+                        <VBox.margin><Insets left="20.0" right="20.0" /></VBox.margin>
+                     </TextField>
+
+                     <Label text="Password :" />
+                     <HBox alignment="CENTER_LEFT" spacing="5">
+                        <VBox.margin><Insets left="20.0" right="20.0" /></VBox.margin>
+                        <children>
+
+                           <PasswordField fx:id="regPasswordField" prefWidth="170" />
+
+                           <TextField fx:id="regPasswordVisibleField" managed="false" prefWidth="170" visible="false" />
+
+                           <ImageView fx:id="regPasswordEye" fitHeight="20" fitWidth="20" onMouseClicked="#toggleRegPasswordVisibility">
+                              <image><Image url="@../icons&amp;pictures/eye_close.png" /></image>
+                           </ImageView>
+
+                        </children>
+                     </HBox>
+
+                     <Label text="Confirm Password :" />
+                     <HBox alignment="CENTER_LEFT" spacing="5">
+                        <VBox.margin><Insets left="20.0" right="20.0" /></VBox.margin>
+                        <children>
+
+                           <PasswordField fx:id="regConfirmField" prefWidth="170" />
+
+                           <TextField fx:id="regConfirmVisibleField" managed="false" prefWidth="170" visible="false" />
+
+                           <ImageView fx:id="regConfirmEye" fitHeight="20" fitWidth="20" onMouseClicked="#toggleRegConfirmVisibility">
+                              <image><Image url="@../icons&amp;pictures/eye_close.png" /></image>
+                           </ImageView>
+
+                        </children>
+                     </HBox>
+
+                     <Button onAction="#handleRegister" prefWidth="217.0" style="-fx-background-radius: 200; -fx-background-color: #0033A0; -fx-text-fill: white;" text="Register">
+                        <font><Font size="14.0" /></font>
+                        <VBox.margin><Insets /></VBox.margin>
+                     </Button>
+
+                  </children>
+               </VBox>
+
+               <!-- Forgot Password box -->
+<VBox fx:id="forgotBox" alignment="TOP_CENTER" managed="false"
+      prefHeight="360.0" prefWidth="280.0" spacing="10.0"
+      style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-radius: 20;
+             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 10, 0.1, 0, 4);"
+      visible="false">
+
+    <children>
+
+        <Label text="Reset Your Password">
+            <font><Font size="18.0" /></font>
+            <VBox.margin><Insets top="15.0" /></VBox.margin>
+        </Label>
+
+        <!-- User ID -->
+        <Label text="User ID :" />
+        <TextField fx:id="forgotUserIdField">
+            <VBox.margin><Insets left="20" right="20" /></VBox.margin>
+        </TextField>
+
+        <!-- Old Password -->
+        <Label text="Old Password :" />
+        <HBox alignment="CENTER_LEFT" spacing="5">
+            <VBox.margin><Insets left="20" right="20" /></VBox.margin>
+            <children>
+                <PasswordField fx:id="forgotOldPasswordField" prefWidth="170" />
+                <TextField fx:id="forgotOldPasswordVisibleField" visible="false" managed="false" prefWidth="170" />
+                <ImageView fx:id="forgotOldPasswordEye" fitHeight="20" fitWidth="20"
+                           onMouseClicked="#toggleForgotOldVisibility">
+                    <image><Image url="@/ui/icons&amp;pictures/eye_close.png" /></image>
+                </ImageView>
+            </children>
+        </HBox>
+
+        <!-- Verify old password -->
+        <Button fx:id="verifyOldPwdBtn" text="Verify Old Password"
+                onAction="#verifyOldPassword"
+                prefWidth="170" style="-fx-background-radius: 200; -fx-background-color: #0033A0; -fx-text-fill: white;">
+            <font><Font size="13" /></font>
+        </Button>
+
+
+        <VBox fx:id="newPwdArea" visible="false" managed="false" spacing="10">
+
+            <!-- New Password -->
+            <Label text="New Password :" />
+            <HBox alignment="CENTER_LEFT" spacing="5">
+                <VBox.margin><Insets left="20" right="20" /></VBox.margin>
+                <children>
+                    <PasswordField fx:id="forgotNewPasswordField" prefWidth="170" />
+                    <TextField fx:id="forgotNewPasswordVisibleField" visible="false" managed="false" prefWidth="170" />
+                    <ImageView fx:id="forgotNewPasswordEye" fitHeight="20" fitWidth="20"
+                               onMouseClicked="#toggleForgotNewVisibility">
+                        <image><Image url="/ui/icons&amp;pictures/eye_close.png" /></image>
+                    </ImageView>
+                </children>
+            </HBox>
+
+            <!-- Confirm -->
+            <Label text="Confirm Password :" />
+            <HBox alignment="CENTER_LEFT" spacing="5">
+                <VBox.margin><Insets left="20" right="20" /></VBox.margin>
+                <children>
+                    <PasswordField fx:id="forgotConfirmField" prefWidth="170" />
+                    <TextField fx:id="forgotConfirmVisibleField" visible="false" managed="false" prefWidth="170" />
+                    <ImageView fx:id="forgotConfirmEye" fitHeight="20" fitWidth="20"
+                               onMouseClicked="#toggleForgotConfirmVisibility">
+                        <image><Image url="/ui/icons&amp;pictures/eye_close.png" /></image>
+                    </ImageView>
+                </children>
+            </HBox>
+
+            <!-- Reset Password -->
+            <Button text="Reset Password"
+                    onAction="#handleResetPassword"
+                    prefWidth="170"
+                    style="-fx-background-radius: 200; -fx-background-color: #0033A0; -fx-text-fill: white;">
+                <font><Font size="14" /></font>
+            </Button>
+
+        </VBox>
+
+        <!-- Back -->
+        <Button onAction="#backToLoginFromForgot" prefWidth="160"
+                style="-fx-background-radius: 200; -fx-background-color: #dddddd;"
+                text="Back to Login">
+            <font><Font size="12.0" /></font>
+        </Button>
+
+    </children>
+</VBox>
+</StackPane>
+  </left>
+
+
+
+         <center>
+            <AnchorPane fx:id="adspane" prefHeight="380.0" prefWidth="491.0" style="-fx-background-color: #f5f5f5; -fx-background-radius: 20;">
+               <children>
+                  <ImageView fitHeight="334.0" fitWidth="592.0" layoutX="14.0" layoutY="24.0" preserveRatio="true">
+                     <image><Image url="@../icons&amp;pictures/placeholder1.jpg" /></image>
+                  </ImageView>
+               </children>
+            </AnchorPane>
+         </center>
+
+      </BorderPane>
+
+
+      <HBox layoutY="459.0" prefHeight="18.0" prefWidth="900.0" style="-fx-background-color: #0C2E66;" AnchorPane.topAnchor="452.0">
+         <children>
+            <Polygon fill="#ff1a00" points="-205.9986, -59.9999, 694.002, -59.9999, -205.9998, -42.6666" stroke="RED" strokeType="INSIDE">
+               <HBox.margin>
+                  <Insets top="3.0" />
+               </HBox.margin></Polygon>
+         </children>
+      </HBox>
+
+      <!-- Copyright -->
+      <Label alignment="CENTER" layoutX="337.0" layoutY="477.0" prefHeight="18.0" prefWidth="226.0" text="© 2025 Alidada. All rights reserved." textAlignment="CENTER" textFill="#9d9797" />
+
+   </children>
+</AnchorPane>
